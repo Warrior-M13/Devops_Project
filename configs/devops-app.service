@@ -1,0 +1,11 @@
+[Unit]
+Description=STDE202 App
+After=network.target
+[Service]
+User=appuser
+Group=appuser
+EnvironmentFile=/opt/devops-app/config/app.conf
+ExecStart=/usr/bin/python3 /opt/devops-app/app/server.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
